@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>バビロンの大富豪 · 第六章 · バビロンの金貸し</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-light:#E8D48B;--gold-dark:#96752E;--ink:#1a1a1a;--manga-bg:#F8F5EF;--night:#0f0f1a;--night-mid:#1a1a2e;--accent-red:#C0392B;--accent-blue:#2E6B8A;--warm-gray:#8a8078;--ch-color:#8B4513;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--night);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.loader{position:fixed;inset:0;z-index:9999;background:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s;}.loader.done{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-kanji{font-family:'Zen Old Mincho',serif;font-size:48px;font-weight:900;color:var(--ch-color);animation:breathe 2s ease-in-out infinite;}
+.loader-sub{color:rgba(255,255,255,.3);font-size:12px;letter-spacing:6px;margin-top:16px;}
+@keyframes breathe{0%,100%{opacity:.5;transform:scale(1);}50%{opacity:1;transform:scale(1.05);}}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--ch-color),var(--gold-light));z-index:200;width:0;}
+
+.hero{min-height:100vh;background:linear-gradient(180deg,#0f0f1a,#1a130a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 500px 350px at 50% 40%,rgba(139,69,19,.08),transparent 70%);}
+.particle{position:absolute;border-radius:50%;background:var(--gold);animation:float var(--d) ease-in-out infinite var(--delay);}
+@keyframes float{0%,100%{transform:translateY(0) scale(1);opacity:var(--o);}50%{transform:translateY(-20px) scale(1.2);opacity:calc(var(--o)*1.5);}}
+.hero-inner{position:relative;z-index:2;text-align:center;padding:40px 24px;}
+.hero-badge{display:inline-block;border:1px solid rgba(139,69,19,.4);color:var(--ch-color);font-size:10px;letter-spacing:8px;padding:8px 20px;margin-bottom:36px;animation:fadeDown .8s ease .3s both;}
+.hero-title-jp{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:clamp(42px,10vw,72px);color:var(--gold-light);line-height:1.2;margin-bottom:8px;animation:fadeUp 1s ease .5s both;}
+.hero-title-en{font-size:clamp(11px,2.5vw,14px);color:rgba(255,255,255,.3);letter-spacing:6px;margin-bottom:48px;animation:fadeUp 1s ease .7s both;}
+.hero-ch-label{color:var(--ch-color);font-size:13px;letter-spacing:4px;margin-bottom:8px;animation:fadeUp 1s ease .9s both;}
+.hero-ch-title{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:clamp(22px,5vw,34px);color:#fff;margin-bottom:10px;animation:fadeUp 1s ease 1.1s both;}
+.hero-ch-sub{color:rgba(255,255,255,.35);font-size:13px;margin-bottom:56px;animation:fadeUp 1s ease 1.2s both;}
+.scroll-cue{animation:fadeUp 1s ease 1.5s both,bob 2.5s ease-in-out 2.5s infinite;color:rgba(255,255,255,.25);font-size:11px;letter-spacing:3px;}
+.scroll-cue svg{display:block;margin:10px auto 0;width:20px;stroke:rgba(255,255,255,.25);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+.manga{background:var(--manga-bg);position:relative;padding-bottom:20px;}
+.manga::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.mw{max-width:700px;margin:0 auto;padding:0 16px;position:relative;z-index:1;}
+.ch-strip{text-align:center;padding:56px 0 40px;}.ch-strip-line{width:50px;height:2px;background:var(--ink);margin:0 auto 18px;}
+.ch-strip h2{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:clamp(20px,5vw,28px);color:var(--ink);margin-bottom:4px;}
+.ch-strip p{font-size:12px;color:var(--warm-gray);letter-spacing:3px;}
+
+.pr{display:grid;gap:6px;margin-bottom:6px;opacity:0;transform:translateY(36px);transition:opacity .65s,transform .65s;}
+.pr.vis{opacity:1;transform:translateY(0);}
+.pr.two{grid-template-columns:1fr 1fr;}.pr.left{grid-template-columns:1.4fr 1fr;}.pr.right{grid-template-columns:1fr 1.4fr;}
+.pr.full{grid-template-columns:1fr;}.pr.three{grid-template-columns:1fr 1fr 1fr;}.pr.golden{grid-template-columns:1fr 1.618fr;}
+
+.mp{background:#fff;border:2.5px solid var(--ink);position:relative;overflow:hidden;min-height:180px;}
+.mp.tall{min-height:300px;}.mp.mid{min-height:220px;}.mp.short{min-height:140px;}
+.mp svg{display:block;width:100%;height:100%;}
+
+.bub{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:10px 14px;font-size:13px;line-height:1.65;font-family:'Zen Maru Gothic',sans-serif;font-weight:500;color:var(--ink);z-index:3;max-width:200px;}
+.bub .nm{display:block;font-size:10px;font-weight:900;letter-spacing:1px;color:var(--accent-red);margin-bottom:3px;}
+.bub::after{content:'';position:absolute;width:0;height:0;border:8px solid transparent;}
+.bub.tbl::after{bottom:-15px;left:20px;border-top-color:var(--ink);}
+.bub.tbr::after{bottom:-15px;right:20px;border-top-color:var(--ink);}
+.bub.ttl::after{top:-15px;left:20px;border-bottom-color:var(--ink);}
+.bub.ttr::after{top:-15px;right:20px;border-bottom-color:var(--ink);}
+.bub.shout{border-width:3px;font-weight:900;font-size:15px;}
+.bub.gb{border-color:var(--gold);background:rgba(255,255,255,.97);}
+
+.cap{position:absolute;background:var(--ink);color:var(--manga-bg);font-family:'Zen Old Mincho',serif;font-size:12px;padding:6px 14px;line-height:1.6;z-index:4;max-width:220px;}
+.sfx{position:absolute;font-family:'Zen Old Mincho',serif;font-weight:900;color:var(--ink);z-index:2;opacity:.12;pointer-events:none;}
+.ns{background:var(--ink);color:var(--manga-bg);padding:20px 24px;margin:6px 0;font-family:'Zen Old Mincho',serif;font-size:14px;line-height:2;text-align:center;letter-spacing:1px;opacity:0;transform:translateY(20px);transition:all .6s ease;}
+.ns.vis{opacity:1;transform:translateY(0);}
+
+.jp-strip{background:#fff;border:2px solid var(--gold);border-radius:8px;margin:10px 0 20px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;opacity:0;transform:translateY(20px);transition:all .6s ease;}
+.jp-strip.vis{opacity:1;transform:translateY(0);}
+.jp-tag{background:var(--accent-red);color:#fff;font-size:9px;font-weight:900;padding:3px 8px;border-radius:3px;flex-shrink:0;margin-top:2px;letter-spacing:1px;white-space:nowrap;}
+.jp-strip p{font-size:12.5px;line-height:1.75;color:#555;}
+.hl{background:linear-gradient(180deg,transparent 60%,rgba(139,69,19,.15) 60%);font-weight:700;}
+
+.principle{background:linear-gradient(135deg,var(--night),#1a130a);border:2px solid var(--ch-color);border-radius:12px;margin:40px 16px;padding:36px 24px;text-align:center;position:relative;overflow:hidden;opacity:0;transform:translateY(30px);transition:all .6s ease;}
+.principle.vis{opacity:1;transform:translateY(0);}
+.principle h3{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:20px;color:var(--gold-light);margin-bottom:14px;position:relative;}
+.principle p{font-size:14px;line-height:2;color:rgba(255,255,255,.65);position:relative;}
+.principle strong{color:var(--gold-light);}
+
+/* Mathon's rules - special styled list */
+.mathon-rules{max-width:640px;margin:20px auto;padding:0 16px;}
+.mathon-rule{background:linear-gradient(135deg,#1a1a2e,#1a130a);border-left:4px solid var(--gold);padding:18px 20px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start;opacity:0;transform:translateX(-20px);transition:all .5s ease;border-radius:0 8px 8px 0;}
+.mathon-rule.vis{opacity:1;transform:translateX(0);}
+.mathon-rule .rule-icon{font-size:22px;flex-shrink:0;}
+.mathon-rule h4{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:14px;color:var(--gold-light);margin-bottom:4px;}
+.mathon-rule p{font-size:12px;line-height:1.7;color:rgba(255,255,255,.5);}
+
+.modern{background:linear-gradient(180deg,var(--manga-bg) 0%,#fff 6%,#fff 94%,var(--night) 100%);padding:64px 0 80px;}
+.modern-head{text-align:center;padding:0 20px;margin-bottom:48px;opacity:0;transform:translateY(24px);transition:all .6s ease;}
+.modern-head.vis{opacity:1;transform:translateY(0);}
+.modern-tag{display:inline-flex;align-items:center;gap:6px;background:var(--ch-color);color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 14px;border-radius:3px;margin-bottom:20px;}
+.modern-head h2{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:clamp(20px,5vw,28px);color:var(--ink);margin-bottom:6px;}
+.modern-head p{font-size:13px;color:var(--warm-gray);line-height:1.7;}
+.case{max-width:640px;margin:0 auto 28px;padding:0 16px;opacity:0;transform:translateY(30px);transition:all .6s ease;}
+.case.vis{opacity:1;transform:translateY(0);}
+.case-inner{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.05);border:1px solid #eee;}
+.case-top{padding:20px 22px 14px;border-bottom:1px solid #f0ede6;display:flex;gap:14px;align-items:flex-start;}
+.case-icon{font-size:30px;flex-shrink:0;}
+.case-info h3{font-weight:900;font-size:15px;color:var(--ink);margin-bottom:4px;}
+.case-label{display:inline-block;font-size:10px;font-weight:700;background:#f5f0e8;color:var(--ch-color);padding:2px 10px;border-radius:8px;}
+.case-body{padding:18px 22px;}.case-body p{font-size:13.5px;line-height:1.9;color:#444;margin-bottom:14px;}.case-body p:last-child{margin-bottom:0;}
+.case-foot{background:#FAFAF7;padding:14px 22px;display:flex;gap:10px;align-items:center;}
+.case-foot svg{width:16px;height:16px;flex-shrink:0;}
+.case-foot p{font-family:'Zen Old Mincho',serif;font-size:12px;color:var(--ch-color);line-height:1.6;}
+
+.actions{background:var(--night);padding:60px 20px;text-align:center;}
+.actions h2{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:20px;color:var(--gold-light);margin-bottom:36px;}
+.act-list{max-width:500px;margin:0 auto;text-align:left;}
+.act-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:26px;opacity:0;transform:translateX(-16px);transition:all .5s ease;}
+.act-item.vis{opacity:1;transform:translateX(0);}
+.act-num{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Zen Old Mincho',serif;font-weight:700;font-size:13px;color:var(--gold);flex-shrink:0;}
+.act-item h4{font-size:14px;color:#fff;font-weight:700;margin-bottom:3px;}
+.act-item p{font-size:12px;color:rgba(255,255,255,.45);line-height:1.7;}
+.foot{background:var(--night);border-top:1px solid rgba(201,168,76,.1);padding:40px 20px;text-align:center;}
+.next-btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--night);font-weight:900;font-size:14px;padding:14px 36px;border-radius:40px;border:none;cursor:pointer;transition:all .3s;}
+.next-btn:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,168,76,.25);}
+.foot-note{margin-top:20px;font-size:11px;color:rgba(255,255,255,.2);}
+@media(max-width:520px){.bub{font-size:11px;padding:8px 10px;max-width:140px;}.cap{font-size:10px;max-width:160px;}.mp{min-height:140px;}.mp.tall{min-height:220px;}.mp.mid{min-height:180px;}.pr.three{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-kanji">貸</div><div class="loader-sub">金貸しの知恵を聞く…</div></div>
+<div class="progress" id="prog"></div>
+
+<section class="hero"><div id="particles"></div>
+<div class="hero-inner">
+  <div class="hero-badge">マンガ × 現代解説</div>
+  <h1 class="hero-title-jp">バビロンの<br>大富豪</h1>
+  <p class="hero-title-en">THE RICHEST MAN IN BABYLON</p>
+  <div class="hero-ch-label">─── 第六章 ───</div>
+  <div class="hero-ch-title">バビロンの金貸し</div>
+  <div class="hero-ch-sub">～人にお金を貸す前に知るべきこと～</div>
+  <div class="scroll-cue">スクロールして読む<svg viewBox="0 0 20 20" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10l6 6 6-6"/></svg></div>
+</div></section>
+
+<!-- ==================== MANGA ==================== -->
+<section class="manga">
+<div class="mw">
+
+  <div class="ch-strip"><div class="ch-strip-line"></div><h2>槍職人ロダンの悩み</h2><p>大金を手にした男が、人に貸すべきか迷う</p></div>
+
+  <!-- SCENE 1: Rodan receives 50 gold pieces from the King -->
+  <div class="pr full">
+    <div class="mp tall" style="min-height:280px;">
+      <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="throne" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C9A84C" stop-opacity=".15"/><stop offset="100%" stop-color="#E8D8B8"/></linearGradient></defs>
+        <rect width="700" height="280" fill="url(#throne)"/>
+        <!-- royal hall -->
+        <rect x="0" y="0" width="700" height="40" fill="#B8A070"/>
+        <rect x="0" y="230" width="700" height="50" fill="#D4C4A0"/>
+        <!-- pillars -->
+        <rect x="80" y="40" width="25" height="190" fill="#C4A878"/><rect x="600" y="40" width="25" height="190" fill="#C4A878"/>
+        <!-- throne suggestion -->
+        <rect x="280" y="60" width="140" height="120" rx="5" fill="#8B4513" opacity=".2"/>
+        <rect x="310" y="50" width="80" height="15" rx="3" fill="#C9A84C" opacity=".3"/>
+        <!-- King's servant holding tray with gold -->
+        <circle cx="350" cy="130" r="16" fill="#C89060"/>
+        <rect x="340" y="144" width="20" height="28" rx="4" fill="#4A3A28"/>
+        <!-- tray -->
+        <rect x="320" y="155" width="60" height="5" rx="2" fill="#C9A84C"/>
+        <!-- gold coins on tray -->
+        <g fill="#C9A84C"><circle cx="335" cy="150" r="6"/><circle cx="350" cy="148" r="7"/><circle cx="365" cy="150" r="6"/></g>
+        <!-- Rodan kneeling, receiving - muscular, spear maker -->
+        <circle cx="200" cy="175" r="22" fill="#D4A070"/>
+        <path d="M178 165 Q188 142 200 155 Q205 138 212 150 Q220 140 222 162" fill="#2C1810"/>
+        <rect x="188" y="195" width="24" height="38" rx="5" fill="#8B6540"/>
+        <!-- strong arms (spear maker physique) -->
+        <path d="M188 200 Q170 208 165 218" stroke="#D4A070" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <!-- amazed expression -->
+        <ellipse cx="192" cy="173" rx="5" ry="6" fill="#fff"/><ellipse cx="210" cy="173" rx="5" ry="6" fill="#fff"/>
+        <circle cx="192" cy="175" r="3.5" fill="#1a1a1a"/><circle cx="210" cy="175" r="3.5" fill="#1a1a1a"/>
+        <ellipse cx="201" cy="190" rx="6" ry="4" fill="#1a1a1a" opacity=".5"/>
+        <!-- sparkle effects around gold -->
+        <g stroke="#C9A84C" stroke-width="1" opacity=".3">
+          <line x1="300" y1="140" x2="295" y2="135"/><line x1="295" y1="138" x2="305" y2="138"/>
+          <line x1="380" y1="138" x2="385" y2="133"/><line x1="378" y1="136" x2="388" y2="136"/>
+        </g>
+      </svg>
+      <div class="cap" style="top:10px;left:12px;">
+        槍職人のロダンは<br>王から褒美として<br><strong>50枚の金貨</strong>を受け取った。
+      </div>
+      <div class="bub tbl" style="bottom:12px;left:16px;max-width:200px;">
+        <span class="nm" style="color:var(--accent-blue)">ロダン</span>
+        こ、こんな大金…！<br>生まれて初めてだ…！
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: Sister arrives demanding money -->
+  <div class="pr two">
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- speed lines for dramatic entrance -->
+        <g stroke="#000" opacity=".04" stroke-width="1">
+          <line x1="340" y1="110" x2="200" y2="110"/><line x1="340" y1="90" x2="210" y2="95"/>
+          <line x1="340" y1="130" x2="210" y2="125"/><line x1="340" y1="70" x2="220" y2="80"/>
+          <line x1="340" y1="150" x2="220" y2="140"/>
+        </g>
+        <!-- Sister - aggressive pose -->
+        <circle cx="170" cy="85" r="28" fill="#C89060"/>
+        <!-- feminine hair -->
+        <path d="M142 72 Q148 45 165 58 Q170 38 180 52 Q192 42 198 68 Q202 62 200 78" fill="#1a1a1a"/>
+        <!-- earrings -->
+        <circle cx="142" cy="88" r="3" fill="#C9A84C"/>
+        <circle cx="198" cy="85" r="3" fill="#C9A84C"/>
+        <rect x="156" y="111" width="28" height="40" rx="6" fill="#C0392B" opacity=".4"/>
+        <!-- angry/demanding eyes -->
+        <ellipse cx="160" cy="85" rx="6" ry="7" fill="#fff"/><ellipse cx="182" cy="85" rx="6" ry="7" fill="#fff"/>
+        <circle cx="160" cy="87" r="4" fill="#1a1a1a"/><circle cx="182" cy="87" r="4" fill="#1a1a1a"/>
+        <!-- angry brows -->
+        <path d="M150 74 Q160 68 170 76" stroke="#1a1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M172 76 Q182 68 192 74" stroke="#1a1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- pointing finger -->
+        <path d="M156 120 Q130 115 110 108" stroke="#C89060" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="107" cy="107" r="5" fill="#C89060"/>
+        <!-- anger veins -->
+        <g stroke="#C0392B" stroke-width="1.5" fill="none" opacity=".4">
+          <path d="M205 65 L210 72 L204 72 L210 78"/>
+        </g>
+      </svg>
+      <div class="bub shout tbl" style="bottom:10px;left:8px;max-width:230px;">
+        <span class="nm">ロダンの姉</span>
+        ロダン！うちの夫が<br>商人になりたいと言ってるの！<br><strong>あんたのお金を貸しなさい！</strong><br>家族でしょう！？
+      </div>
+    </div>
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- Rodan conflicted, sweating -->
+        <circle cx="170" cy="95" r="40" fill="#D4A070"/>
+        <path d="M130 82 Q145 50 165 65 Q172 42 182 58 Q200 38 210 62 Q218 52 215 82" fill="#2C1810"/>
+        <ellipse cx="155" cy="93" rx="8" ry="9" fill="#fff"/><ellipse cx="188" cy="93" rx="8" ry="9" fill="#fff"/>
+        <circle cx="155" cy="96" r="5" fill="#1a1a1a"/><circle cx="188" cy="96" r="5" fill="#1a1a1a"/>
+        <!-- worried expression -->
+        <path d="M148 78 Q158 82 165 78" stroke="#2C1810" stroke-width="2.5" fill="none"/>
+        <path d="M178 78 Q185 82 195 78" stroke="#2C1810" stroke-width="2.5" fill="none"/>
+        <path d="M158 116 Q170 112 182 116" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+        <!-- sweat drops -->
+        <path d="M218 78 Q221 86 218 95 Q215 86 218 78Z" fill="#7CB9D8" opacity=".3"/>
+        <path d="M130 82 Q127 90 130 98 Q133 90 130 82Z" fill="#7CB9D8" opacity=".25"/>
+        <!-- thought bubbles showing gold bag -->
+        <circle cx="240" cy="50" r="20" fill="#fff" opacity=".3" stroke="#ccc" stroke-width="1" stroke-dasharray="3 2"/>
+        <ellipse cx="240" cy="50" rx="10" ry="8" fill="#C9A84C" opacity=".4"/>
+        <!-- thought showing sister's angry face -->
+        <circle cx="100" cy="45" r="18" fill="#fff" opacity=".3" stroke="#ccc" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="92" y="50" font-size="16" fill="#C0392B" opacity=".2">💢</text>
+      </svg>
+      <div class="bub tbl" style="bottom:10px;left:10px;max-width:220px;">
+        <span class="nm" style="color:var(--accent-blue)">ロダン</span>
+        姉に断れば関係が壊れる…<br>でも義兄は商売の経験が<br>全くないんだ…<br><strong>どうすればいい…？</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="ns">ロダンは悩んだ末、バビロンで最も賢い金貸し<br><strong>マトン</strong>のもとを訪れることにした。</div>
+
+  <!-- SCENE 3: Visiting Mathon the gold lender -->
+  <div class="pr left">
+    <div class="mp tall">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="#fff"/>
+        <!-- Mathon's office - shelves of tablets -->
+        <rect x="0" y="0" width="400" height="35" fill="#B8A070"/>
+        <rect x="0" y="250" width="400" height="50" fill="#E8D8B8"/>
+        <!-- shelves on wall -->
+        <rect x="20" y="45" width="360" height="6" fill="#8B6540"/>
+        <rect x="20" y="105" width="360" height="6" fill="#8B6540"/>
+        <!-- clay tablets on shelves -->
+        <g fill="#D4C4A0" stroke="#B8A070" stroke-width="1">
+          <rect x="35" y="55" width="22" height="45" rx="2"/><rect x="62" y="58" width="20" height="42" rx="2"/>
+          <rect x="90" y="53" width="24" height="47" rx="2"/><rect x="120" y="56" width="20" height="44" rx="2"/>
+          <rect x="150" y="54" width="22" height="46" rx="2"/><rect x="180" y="57" width="20" height="43" rx="2"/>
+          <rect x="210" y="55" width="24" height="45" rx="2"/><rect x="242" y="56" width="20" height="44" rx="2"/>
+          <rect x="270" y="53" width="22" height="47" rx="2"/><rect x="300" y="58" width="20" height="42" rx="2"/>
+          <rect x="330" y="55" width="22" height="45" rx="2"/>
+        </g>
+        <!-- Mathon - old, wise, slightly hunched, counting money -->
+        <circle cx="250" cy="175" r="26" fill="#C89060"/>
+        <!-- long white beard -->
+        <path d="M228 195 Q250 230 272 195" fill="#ddd" opacity=".5"/>
+        <path d="M232 200 Q250 240 268 200" fill="#eee" opacity=".3"/>
+        <!-- old wise hair -->
+        <path d="M224 165 Q235 140 248 152 Q252 135 260 148 Q268 138 276 158" fill="#ccc"/>
+        <rect x="238" y="198" width="24" height="38" rx="5" fill="#4A3A28"/>
+        <!-- wise squinting eyes -->
+        <path d="M238 172 Q244 168 250 172" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <path d="M254 172 Q260 168 266 172" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <!-- desk -->
+        <rect x="180" y="230" width="140" height="20" rx="3" fill="#8B6540"/>
+        <!-- tablets on desk being examined -->
+        <rect x="195" y="220" width="25" height="18" rx="2" fill="#D4C4A0" stroke="#B8A070" stroke-width="1"/>
+        <rect x="225" y="218" width="28" height="20" rx="2" fill="#D4C4A0" stroke="#B8A070" stroke-width="1"/>
+        <!-- quill -->
+        <line x1="280" y1="215" x2="295" y2="200" stroke="#5C4030" stroke-width="2"/>
+      </svg>
+      <div class="cap" style="top:8px;left:8px;">
+        マトンはバビロンで<br>最も経験豊かな金貸し。<br>膨大な記録が壁を埋め尽くす。
+      </div>
+    </div>
+    <div class="mp tall">
+      <svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="280" height="300" fill="#fff"/>
+        <!-- Rodan sitting, explaining his dilemma -->
+        <circle cx="140" cy="120" r="30" fill="#D4A070"/>
+        <path d="M110 108 Q122 82 138 95 Q142 72 150 88 Q162 75 165 105" fill="#2C1810"/>
+        <rect x="126" y="148" width="28" height="42" rx="6" fill="#8B6540"/>
+        <!-- worried eyes -->
+        <ellipse cx="130" cy="118" rx="6" ry="7" fill="#fff"/><ellipse cx="152" cy="118" rx="6" ry="7" fill="#fff"/>
+        <circle cx="130" cy="120" r="4" fill="#1a1a1a"/><circle cx="152" cy="120" r="4" fill="#1a1a1a"/>
+        <!-- wringing hands gesture -->
+        <path d="M126 160 Q110 165 100 172" stroke="#D4A070" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M154 160 Q170 165 180 172" stroke="#D4A070" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="140" cy="178" r="10" fill="#D4A070"/>
+      </svg>
+      <div class="bub tbl" style="bottom:15px;left:10px;max-width:240px;">
+        <span class="nm" style="color:var(--accent-blue)">ロダン</span>
+        マトンさん、姉に頼まれて<br>義兄に金を貸すべきか<br>迷っています…<br>義兄は商売の経験がないのですが…
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4: Mathon's chest of tokens -->
+  <div class="pr golden">
+    <div class="mp mid">
+      <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="280" height="220" fill="#fff"/>
+        <!-- treasure chest of tokens -->
+        <rect x="50" y="80" width="180" height="100" rx="5" fill="#8B6540" stroke="#5C4030" stroke-width="2"/>
+        <path d="M50 80 Q140 60 230 80" fill="#6A5235" stroke="#5C4030" stroke-width="2"/>
+        <rect x="125" y="95" width="30" height="15" rx="3" fill="#C9A84C"/>
+        <!-- tokens spilling out -->
+        <g>
+          <!-- token colors = repayment status -->
+          <circle cx="70" cy="200" r="10" fill="#27ae60" stroke="#1a1a1a" stroke-width="1"/><text x="66" y="204" font-size="8" fill="#fff" font-weight="700">返</text>
+          <circle cx="100" cy="195" r="10" fill="#27ae60" stroke="#1a1a1a" stroke-width="1"/><text x="96" y="199" font-size="8" fill="#fff" font-weight="700">返</text>
+          <circle cx="130" cy="200" r="10" fill="#C9A84C" stroke="#1a1a1a" stroke-width="1"/><text x="126" y="204" font-size="8" fill="#fff" font-weight="700">遅</text>
+          <circle cx="160" cy="195" r="10" fill="#C0392B" stroke="#1a1a1a" stroke-width="1"/><text x="156" y="199" font-size="8" fill="#fff" font-weight="700">損</text>
+          <circle cx="190" cy="200" r="10" fill="#27ae60" stroke="#1a1a1a" stroke-width="1"/><text x="186" y="204" font-size="8" fill="#fff" font-weight="700">返</text>
+          <circle cx="220" cy="197" r="10" fill="#C0392B" stroke="#1a1a1a" stroke-width="1"/><text x="216" y="201" font-size="8" fill="#fff" font-weight="700">損</text>
+        </g>
+      </svg>
+      <div class="cap" style="top:8px;left:8px;font-size:11px;">
+        マトンは長年の貸付記録を<br>トークンで管理していた。
+      </div>
+    </div>
+    <div class="mp mid">
+      <svg viewBox="0 0 440 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="440" height="220" fill="#fff"/>
+        <!-- Mathon showing tokens, explaining -->
+        <circle cx="150" cy="85" r="28" fill="#C89060"/>
+        <path d="M122 72 Q135 48 148 62 Q152 42 160 55 Q170 45 178 68" fill="#ccc"/>
+        <path d="M128 102 Q150 125 172 102" fill="#ddd" opacity=".4"/>
+        <rect x="138" y="110" width="24" height="35" rx="5" fill="#4A3A28"/>
+        <!-- wise closed eyes (explaining) -->
+        <path d="M138 82 Q145 78 152 82" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <path d="M155 82 Q162 78 168 82" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <!-- calm smile -->
+        <path d="M140 98 Q150 104 160 98" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+        <!-- holding up tokens -->
+        <path d="M174 118 Q200 105 220 100" stroke="#C89060" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <!-- enlarged tokens -->
+        <circle cx="250" cy="80" r="18" fill="#27ae60" stroke="#1a1a1a" stroke-width="1.5"/>
+        <text x="240" y="86" font-size="14" fill="#fff" font-weight="700">返済</text>
+        <circle cx="320" cy="85" r="18" fill="#C0392B" stroke="#1a1a1a" stroke-width="1.5"/>
+        <text x="310" y="91" font-size="14" fill="#fff" font-weight="700">損失</text>
+        <!-- annotation -->
+        <text x="230" y="125" font-size="11" fill="#27ae60" font-weight="700">担保あり</text>
+        <text x="300" y="125" font-size="11" fill="#C0392B" font-weight="700">担保なし</text>
+      </svg>
+      <div class="bub gb tbl" style="bottom:10px;left:14px;max-width:300px;">
+        <span class="nm" style="color:var(--gold-dark)">マトン</span>
+        わしの長年の経験から言えるのは<br>こういうことだ──<br><strong>返済能力と担保のない者に<br>貸した金は、ほぼ戻らない。</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: Mathon's key lesson -->
+  <div class="pr two">
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- scene: man lending to friend, friend walking away with money -->
+        <!-- lender reaching out -->
+        <circle cx="100" cy="100" r="20" fill="#D4A070"/>
+        <rect x="90" y="118" width="20" height="30" rx="4" fill="#8B6540"/>
+        <path d="M120" y1="115" Q150 110 170 108" stroke="#D4A070" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <!-- gold being handed over -->
+        <circle cx="175" cy="106" r="8" fill="#C9A84C"/>
+        <!-- borrower turning away -->
+        <circle cx="250" cy="95" r="20" fill="#B87050"/>
+        <rect x="240" y="113" width="20" height="30" rx="4" fill="#4A3A28"/>
+        <!-- walking away lines -->
+        <g stroke="#000" opacity=".06" stroke-width="1.5"><line x1="275" y1="100" x2="295" y2="98"/><line x1="278" y1="110" x2="298" y2="108"/></g>
+        <!-- sad face on lender -->
+        <circle cx="93" cy="98" r="3" fill="#1a1a1a"/><circle cx="108" cy="98" r="3" fill="#1a1a1a"/>
+        <path d="M95 110 Q100 106 105 110" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+        <!-- X mark over gold -->
+        <g stroke="#C0392B" stroke-width="2" opacity=".3"><line x1="168" y1="98" x2="182" y2="114"/><line x1="182" y1="98" x2="168" y2="114"/></g>
+      </svg>
+      <div class="cap" style="bottom:6px;left:6px;font-size:11px;">
+        情に流されて貸した金は<br>返ってこないことが多い。
+      </div>
+    </div>
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- Mathon counting on fingers - listing rules -->
+        <circle cx="170" cy="75" r="32" fill="#C89060"/>
+        <path d="M138 62 Q152 35 168 48 Q172 28 180 42 Q192 32 202 55" fill="#ccc"/>
+        <path d="M145 92 Q170 115 195 92" fill="#ddd" opacity=".4"/>
+        <rect x="156" y="105" width="28" height="38" rx="5" fill="#4A3A28"/>
+        <!-- eyes open, serious -->
+        <path d="M156 72 Q163 68 170 72" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <path d="M174 72 Q180 68 188 72" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <circle cx="163" cy="74" r="1.5" fill="#1a1a1a"/><circle cx="181" cy="74" r="1.5" fill="#1a1a1a"/>
+        <!-- three fingers raised -->
+        <path d="M184 112 Q210 90 215 65" stroke="#C89060" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <line x1="215" y1="65" x2="210" y2="40" stroke="#C89060" stroke-width="4" stroke-linecap="round"/>
+        <line x1="215" y1="65" x2="220" y2="42" stroke="#C89060" stroke-width="4" stroke-linecap="round"/>
+        <line x1="215" y1="65" x2="228" y2="48" stroke="#C89060" stroke-width="4" stroke-linecap="round"/>
+        <!-- "3" sparkle -->
+        <text x="205" y="35" font-size="24" fill="#C9A84C" opacity=".12" font-weight="900">3</text>
+      </svg>
+      <div class="bub gb tbl" style="bottom:8px;left:8px;max-width:280px;">
+        <span class="nm" style="color:var(--gold-dark)">マトン</span>
+        金を貸す前に<br>必ず<strong>三つのこと</strong>を確認せよ──<br>①返済能力 ②担保 ③信用実績。<br>一つでも欠ければ、<strong>貸すな。</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6: Mathon's cautionary tales — 3 panels -->
+  <div class="ns">マトンは長年の経験から、三つの警告を語った──</div>
+
+  <div class="pr three">
+    <!-- Tale 1: friend lent money, never returned -->
+    <div class="mp mid">
+      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="220" fill="#fff"/>
+        <!-- two friends, one handing gold -->
+        <circle cx="70" cy="80" r="18" fill="#D4A070"/>
+        <rect x="60" y="96" width="20" height="28" rx="4" fill="#8B6540"/>
+        <circle cx="62" cy="78" r="3" fill="#1a1a1a"/><circle cx="78" cy="78" r="3" fill="#1a1a1a"/>
+        <path d="M65 90 Q70 86 75 90" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+        <!-- handing coin -->
+        <path d="M90 100 Q110 95 125 92" stroke="#D4A070" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="130" cy="90" r="8" fill="#C9A84C"/>
+        <!-- borrower walking away -->
+        <circle cx="170" cy="78" r="18" fill="#C89060"/>
+        <rect x="160" y="94" width="20" height="28" rx="4" fill="#4A3A28"/>
+        <!-- turning away -->
+        <g stroke="#000" opacity=".06" stroke-width="1.5"><line x1="192" y1="82" x2="208" y2="80"/><line x1="194" y1="92" x2="210" y2="90"/></g>
+        <!-- time arrow -->
+        <path d="M60 150 L160 150" stroke="#888" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="80" y="145" font-size="10" fill="#888">3年後…</text>
+        <!-- lender alone, sad, no money returned -->
+        <circle cx="110" cy="185" r="15" fill="#D4A070"/>
+        <path d="M100 183 L106 186" stroke="#1a1a1a" stroke-width="1.5"/><path d="M114 186 L120 183" stroke="#1a1a1a" stroke-width="1.5"/>
+        <path d="M104 195 Q110 192 116 195" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="cap" style="bottom:4px;left:4px;font-size:9px;padding:3px 6px;">
+        友人に貸した金は<br>3年経っても戻らず…
+      </div>
+    </div>
+    <!-- Tale 2: family member borrowed and relationship broke -->
+    <div class="mp mid">
+      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="220" fill="#fff"/>
+        <!-- two family members, crack between -->
+        <circle cx="70" cy="90" r="20" fill="#D4A070"/>
+        <rect x="60" y="108" width="20" height="30" rx="4" fill="#8B6540"/>
+        <circle cx="62" cy="88" r="3" fill="#1a1a1a"/><circle cx="78" cy="88" r="3" fill="#1a1a1a"/>
+        <circle cx="150" cy="88" r="20" fill="#C89060"/>
+        <rect x="140" y="106" width="20" height="30" rx="4" fill="#2E6B8A"/>
+        <circle cx="142" cy="86" r="3" fill="#1a1a1a"/><circle cx="158" cy="86" r="3" fill="#1a1a1a"/>
+        <!-- CRACK between them -->
+        <path d="M110 50 L108 75 L114 95 L106 115 L112 140 L108 165 L114 190" stroke="#C0392B" stroke-width="2.5" fill="none" opacity=".3"/>
+        <!-- lightning bolt cracks -->
+        <g stroke="#C0392B" stroke-width="1.5" opacity=".2"><line x1="108" y1="72" x2="102" y2="68"/><line x1="114" y1="98" x2="120" y2="94"/><line x1="106" y1="118" x2="100" y2="114"/></g>
+        <!-- angry faces turning away from each other -->
+        <path d="M55 82 Q65 78 72 82" stroke="#2C1810" stroke-width="2" fill="none"/>
+        <path d="M148 80 Q155 76 165 80" stroke="#2C1810" stroke-width="2" fill="none"/>
+        <!-- cold shoulders -->
+        <text x="55" y="210" font-size="9" fill="#C0392B" opacity=".4">関係崩壊</text>
+      </svg>
+      <div class="cap" style="bottom:4px;left:4px;font-size:9px;padding:3px 6px;">
+        家族に貸したら<br>関係が壊れてしまった
+      </div>
+    </div>
+    <!-- Tale 3: with collateral, everything fine -->
+    <div class="mp mid">
+      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="220" fill="#fff"/>
+        <!-- handshake + contract + collateral = success -->
+        <!-- two hands shaking -->
+        <rect x="65" y="60" width="90" height="65" rx="5" fill="#E8D8B8" stroke="#B8A070" stroke-width="1.5"/>
+        <g stroke="#8A7055" stroke-width=".8" opacity=".5"><line x1="75" y1="72" x2="145" y2="72"/><line x1="75" y1="80" x2="140" y2="80"/><line x1="75" y1="88" x2="142" y2="88"/><line x1="75" y1="96" x2="138" y2="96"/><line x1="75" y1="104" x2="140" y2="104"/></g>
+        <text x="85" y="118" font-size="9" fill="#8B6540">契約書</text>
+        <!-- collateral item (house icon) -->
+        <rect x="80" y="140" width="30" height="25" rx="2" fill="#E8D8B8" stroke="#8B6540" stroke-width="1.5"/>
+        <polygon points="80,140 95,128 110,140" fill="#C0392B" opacity=".15" stroke="#8B6540" stroke-width="1"/>
+        <text x="82" y="178" font-size="9" fill="#8B6540">担保</text>
+        <!-- gold coins returning with interest -->
+        <g fill="#C9A84C"><circle cx="160" cy="150" r="8"/><circle cx="178" cy="145" r="9"/><circle cx="170" cy="165" r="7"/></g>
+        <path d="M165 185 L155 195 M165 185 L175 195" stroke="#27ae60" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <text x="145" y="210" font-size="9" fill="#27ae60" font-weight="700">返済成功！</text>
+        <!-- checkmark -->
+        <circle cx="170" cy="155" r="30" fill="#27ae60" opacity=".05"/>
+      </svg>
+      <div class="cap" style="bottom:4px;left:4px;font-size:9px;padding:3px 6px;">
+        契約書＋担保があれば<br>確実に返ってくる
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 7: Rodan's decision -->
+  <div class="ns">マトンの助言を聞いたロダンは決断した。</div>
+
+  <div class="pr left">
+    <div class="mp tall">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="280" fill="#fff"/>
+        <!-- Rodan, now determined, large figure -->
+        <circle cx="200" cy="90" r="40" fill="#D4A070"/>
+        <path d="M160 78 Q178 40 198 58 Q202 32 212 52 Q230 35 238 62 Q248 52 245 78" fill="#2C1810"/>
+        <rect x="184" y="128" width="32" height="50" rx="7" fill="#8B6540"/>
+        <!-- strong determined eyes -->
+        <ellipse cx="186" cy="88" rx="8" ry="9" fill="#fff"/><ellipse cx="216" cy="88" rx="8" ry="9" fill="#fff"/>
+        <circle cx="186" cy="90" r="5.5" fill="#3A2510"/><circle cx="216" cy="90" r="5.5" fill="#3A2510"/>
+        <circle cx="184" cy="87" r="2" fill="#fff"/><circle cx="214" cy="87" r="2" fill="#fff"/>
+        <!-- very determined brows -->
+        <path d="M172 72 Q188 62 200 73" stroke="#2C1810" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M202 73 Q214 62 228 72" stroke="#2C1810" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- firm mouth -->
+        <path d="M190 110 Q200 105 212 110" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <!-- arms crossed powerfully -->
+        <path d="M184 140 Q160 148 150 158" stroke="#D4A070" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M216 140 Q240 148 250 158" stroke="#D4A070" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <!-- speed lines behind for impact -->
+        <g stroke="#000" opacity=".03" stroke-width="1">
+          <line x1="200" y1="140" x2="200" y2="280"/><line x1="170" y1="140" x2="120" y2="280"/><line x1="230" y1="140" x2="280" y2="280"/>
+          <line x1="150" y1="150" x2="60" y2="280"/><line x1="250" y1="150" x2="340" y2="280"/>
+        </g>
+      </svg>
+      <div class="bub shout tbl" style="bottom:10px;left:14px;max-width:280px;">
+        <span class="nm" style="color:var(--accent-blue)">ロダン</span>
+        義兄には<strong>商売の経験も担保もない。</strong><br>
+        姉には申し訳ないが──<br>
+        <strong>貸すわけにはいかない。</strong><br>
+        この金は俺の将来のためのものだ。
+      </div>
+    </div>
+    <div class="mp tall">
+      <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="280" height="280" fill="#fff"/>
+        <!-- shield protecting Rodan's gold -->
+        <path d="M140 20 L240 55 L240 150 Q240 205 140 230 Q40 205 40 150 L40 55Z" fill="none" stroke="#27ae60" stroke-width="3.5"/>
+        <path d="M140 38 L228 68 L228 145 Q228 195 140 218 Q52 195 52 145 L52 68Z" fill="#27ae60" opacity=".05"/>
+        <!-- gold bag safely inside -->
+        <ellipse cx="140" cy="120" rx="30" ry="22" fill="#C9A84C" stroke="#96752E" stroke-width="2.5"/>
+        <path d="M115 102 Q140 85 165 102" fill="#C9A84C" stroke="#96752E" stroke-width="2"/>
+        <!-- large checkmark -->
+        <path d="M115 125 L135 145 L175 100" stroke="#27ae60" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <!-- glow -->
+        <circle cx="140" cy="120" r="50" fill="#C9A84C" opacity=".04"/>
+      </svg>
+      <div class="cap" style="bottom:8px;right:8px;font-size:12px;">
+        金を守ることも<br>勇気のいる決断だ。
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 8: Facing his sister — dramatic -->
+  <div class="pr two">
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- Sister angry, turning away -->
+        <circle cx="120" cy="95" r="26" fill="#C89060"/>
+        <path d="M94 82 Q102 58 118 70 Q122 50 130 62 Q140 52 146 76 Q150 68 148 85" fill="#1a1a1a"/>
+        <circle cx="94" cy="85" r="3" fill="#C9A84C"/>
+        <rect x="108" y="119" width="24" height="38" rx="5" fill="#C0392B" opacity=".4"/>
+        <!-- furious expression turning away -->
+        <ellipse cx="112" cy="93" rx="5" ry="6" fill="#fff"/><ellipse cx="130" cy="93" rx="5" ry="6" fill="#fff"/>
+        <circle cx="112" cy="95" r="3.5" fill="#1a1a1a"/><circle cx="130" cy="95" r="3.5" fill="#1a1a1a"/>
+        <path d="M100 80 Q112 72 124 80" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+        <path d="M115 110 Q120 106 128 110" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+        <!-- anger veins -->
+        <g stroke="#C0392B" stroke-width="1.5" fill="none" opacity=".4"><path d="M155 68 L160 74 L154 74 L160 80"/></g>
+        <!-- Rodan standing firm but sad -->
+        <circle cx="250" cy="100" r="22" fill="#D4A070"/>
+        <path d="M228 90 Q238 70 250 80 Q255 65 260 76 Q268 68 270 88" fill="#2C1810"/>
+        <rect x="238" y="120" width="24" height="35" rx="5" fill="#8B6540"/>
+        <!-- sad but resolved -->
+        <ellipse cx="242" cy="98" rx="5" ry="6" fill="#fff"/><ellipse cx="260" cy="98" rx="5" ry="6" fill="#fff"/>
+        <circle cx="242" cy="100" r="3.5" fill="#1a1a1a"/><circle cx="260" cy="100" r="3.5" fill="#1a1a1a"/>
+        <path d="M245 112 Q250 108 258 112" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+      </svg>
+      <div class="bub tbl" style="bottom:8px;left:8px;max-width:180px;">
+        <span class="nm">ロダンの姉</span>
+        家族を見捨てるのね！<br>もう知らないわ！
+      </div>
+    </div>
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- Rodan alone, looking at sunset, at peace -->
+        <defs><linearGradient id="sst" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F4A355"/><stop offset="100%" stop-color="#E8D8B8"/></linearGradient></defs>
+        <rect width="340" height="220" fill="url(#sst)"/>
+        <circle cx="280" cy="80" r="35" fill="#FFE066" opacity=".3"/>
+        <rect x="0" y="170" width="340" height="50" fill="#B8A070"/>
+        <!-- Rodan silhouette, standing alone but strong -->
+        <circle cx="120" cy="130" r="20" fill="#D4A070"/>
+        <path d="M100 120 Q110 102 120 112 Q125 98 130 108 Q138 100 140 118" fill="#2C1810"/>
+        <rect x="108" y="148" width="24" height="36" rx="5" fill="#8B6540"/>
+        <!-- peaceful eyes looking at horizon -->
+        <ellipse cx="112" cy="128" rx="4" ry="5" fill="#fff"/><ellipse cx="128" cy="128" rx="4" ry="5" fill="#fff"/>
+        <circle cx="113" cy="130" r="3" fill="#1a1a1a"/><circle cx="129" cy="130" r="3" fill="#1a1a1a"/>
+        <path d="M115 140 Q120 144 128 140" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+        <!-- gold bag tucked safely at side -->
+        <ellipse cx="148" cy="168" rx="10" ry="8" fill="#C9A84C" opacity=".5"/>
+      </svg>
+      <div class="bub tbl" style="bottom:8px;right:8px;max-width:220px;">
+        <span class="nm" style="color:var(--accent-blue)">ロダン（心の中で）</span>
+        姉には悪いことをした。<br>でも──<strong>貸して失えば<br>関係も金も両方失う。</strong><br>これでよかったんだ。
+      </div>
+    </div>
+  </div>
+
+</div><!-- mw -->
+
+<!-- Mathon's 5 Rules — manga style matching ch5 -->
+<section style="background:var(--manga-bg);padding:20px 0 10px;">
+<div class="mw">
+
+  <div class="ns" style="opacity:1;transform:none;">マトンが教えた「金を貸す前の五つの掟」</div>
+
+  <!-- RULE 1 -->
+  <div class="law-banner"><div class="law-num-circle">1</div><div><h3>返済能力を確認せよ</h3><div class="law-sub">Verify the borrower's ability to repay</div></div></div>
+  <div class="pr two">
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- Mathon checking scrolls/records -->
+        <circle cx="100" cy="85" r="22" fill="#C89060"/>
+        <path d="M78 75 Q90 52 100 65 Q105 48 112 60 Q120 50 122 72" fill="#ccc"/>
+        <path d="M85 98 Q100 115 115 98" fill="#ddd" opacity=".3"/>
+        <rect x="88" y="105" width="24" height="32" rx="5" fill="#4A3A28"/>
+        <!-- squinting, examining -->
+        <path d="M90 82 Q97 78 104 82" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <path d="M106 82 Q112 78 118 82" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <!-- holding up record tablet -->
+        <path d="M122 110 Q145 102 160 98" stroke="#C89060" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <rect x="160" y="85" width="45" height="32" rx="3" fill="#D4C4A0" stroke="#B8A070" stroke-width="1.5"/>
+        <!-- checklist on tablet -->
+        <text x="168" y="98" font-size="8" fill="#27ae60">✓ 収入</text>
+        <text x="168" y="108" font-size="8" fill="#27ae60">✓ 実績</text>
+        <!-- borrower being examined -->
+        <circle cx="270" cy="100" r="18" fill="#D4A070"/>
+        <rect x="260" y="116" width="20" height="28" rx="4" fill="#8B6540"/>
+        <circle cx="264" cy="98" r="2.5" fill="#1a1a1a"/><circle cx="278" cy="98" r="2.5" fill="#1a1a1a"/>
+        <!-- nervous sweat -->
+        <path d="M290 90 Q293 96 290 103 Q287 96 290 90Z" fill="#7CB9D8" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- Two scenarios side by side -->
+        <!-- LEFT: stable income = green check -->
+        <rect x="20" y="30" width="130" height="160" rx="6" fill="#27ae60" opacity=".05" stroke="#27ae60" stroke-width="1.5"/>
+        <text x="45" y="55" font-size="12" fill="#27ae60" font-weight="700">安定収入あり</text>
+        <circle cx="85" cy="110" r="20" fill="#D4A070"/>
+        <rect x="75" y="128" width="20" height="25" rx="4" fill="#2E6B8A"/>
+        <!-- coins around = income -->
+        <g fill="#C9A84C" opacity=".4"><circle cx="55" cy="100" r="5"/><circle cx="115" cy="95" r="5"/><circle cx="60" cy="120" r="4"/><circle cx="110" cy="118" r="4"/></g>
+        <path d="M65 165 L80 178 L110 150" stroke="#27ae60" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- RIGHT: no income = red X -->
+        <rect x="190" y="30" width="130" height="160" rx="6" fill="#C0392B" opacity=".05" stroke="#C0392B" stroke-width="1.5"/>
+        <text x="215" y="55" font-size="12" fill="#C0392B" font-weight="700">収入不安定</text>
+        <circle cx="255" cy="110" r="20" fill="#C89060"/>
+        <rect x="245" y="128" width="20" height="25" rx="4" fill="#8B6540"/>
+        <!-- empty pockets -->
+        <path d="M240 130 Q235 140 240 148" stroke="#8B6540" stroke-width="1" fill="none" opacity=".4"/>
+        <path d="M270 130 Q275 140 270 148" stroke="#8B6540" stroke-width="1" fill="none" opacity=".4"/>
+        <g stroke="#C0392B" stroke-width="2.5" opacity=".4"><line x1="235" y1="165" x2="275" y2="185"/><line x1="275" y1="165" x2="235" y2="185"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="jp-strip"><div class="jp-tag">日本版</div><p>「いつか返す」は返さないのと同じ。個人間で貸す場合は相手の<span class="hl">月収、借入状況、返済実績</span>を確認。確認できなければ貸すな。</p></div>
+
+  <!-- RULE 2 -->
+  <div class="law-banner"><div class="law-num-circle">2</div><div><h3>担保を求めよ</h3><div class="law-sub">Require collateral</div></div></div>
+  <div class="pr two">
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- collateral items: house, land deed, valuable goods -->
+        <rect x="40" y="60" width="70" height="55" rx="3" fill="#E8D8B8" stroke="#8B6540" stroke-width="2"/>
+        <polygon points="40,60 75,30 110,60" fill="#C0392B" opacity=".15" stroke="#8B6540" stroke-width="1.5"/>
+        <rect x="65" y="85" width="15" height="25" rx="2" fill="#8B6540"/>
+        <text x="52" y="128" font-size="9" fill="#888">土地・家屋</text>
+        <!-- precious item -->
+        <rect x="140" y="65" width="60" height="45" rx="4" fill="#D4C4A0" stroke="#B8A070" stroke-width="1.5"/>
+        <g stroke="#8A7055" stroke-width=".8" opacity=".5"><line x1="148" y1="75" x2="192" y2="75"/><line x1="148" y1="82" x2="190" y2="82"/><line x1="148" y1="89" x2="192" y2="89"/><line x1="148" y1="96" x2="188" y2="96"/></g>
+        <text x="148" y="128" font-size="9" fill="#888">証書・契約書</text>
+        <!-- valuable goods -->
+        <circle cx="270" cy="80" r="22" fill="#C9A84C" opacity=".2" stroke="#C9A84C" stroke-width="1.5"/>
+        <text x="258" y="85" font-size="14" fill="#96752E" font-weight="700">宝</text>
+        <text x="252" y="128" font-size="9" fill="#888">価値ある品物</text>
+        <!-- arrow pointing to shield -->
+        <path d="M170 145 L170 170 L160 165 M170 170 L180 165" stroke="#27ae60" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <text x="120" y="195" font-size="11" fill="#27ae60" font-weight="700">担保 ＝ 安全網</text>
+      </svg>
+    </div>
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- Mathon explaining with gesture -->
+        <circle cx="170" cy="75" r="28" fill="#C89060"/>
+        <path d="M142 62 Q155 38 168 52 Q172 32 180 45 Q192 35 198 58" fill="#ccc"/>
+        <path d="M148 92 Q170 112 192 92" fill="#ddd" opacity=".3"/>
+        <rect x="158" y="100" width="24" height="35" rx="5" fill="#4A3A28"/>
+        <path d="M152 72 Q162 68 172 72" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <path d="M170 72 Q178 68 188 72" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+        <circle cx="162" cy="74" r="1.5" fill="#1a1a1a"/><circle cx="180" cy="74" r="1.5" fill="#1a1a1a"/>
+      </svg>
+      <div class="bub gb tbl" style="bottom:10px;left:10px;max-width:280px;">
+        <span class="nm" style="color:var(--gold-dark)">マトン</span>
+        担保なしの貸付は<br><strong>「贈与」と同じ</strong>だと心得よ。<br>返ってこない覚悟がないなら<br>担保なしでは貸すな。
+      </div>
+    </div>
+  </div>
+  <div class="jp-strip"><div class="jp-tag">日本版</div><p><span class="hl">連帯保証人は絶対にならない</span>。日本独自の「地獄の制度」──相手が返せなくなった瞬間に全額があなたの借金になる。</p></div>
+
+  <!-- RULE 3 -->
+  <div class="law-banner"><div class="law-num-circle">3</div><div><h3>情に流されるな</h3><div class="law-sub">Do not let emotions override judgment</div></div></div>
+  <div class="pr two">
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- Heart vs Brain tug of war -->
+        <!-- heart (left) -->
+        <path d="M60 80 Q60 55 80 55 Q100 55 100 80 Q100 110 70 120 Q60 110 60 80Z" fill="#C0392B" opacity=".3"/>
+        <text x="68" y="92" font-size="12" fill="#C0392B">情</text>
+        <!-- rope -->
+        <line x1="105" y1="90" x2="235" y2="90" stroke="#8B6540" stroke-width="3"/>
+        <!-- brain (right) -->
+        <circle cx="265" cy="85" r="28" fill="#2E6B8A" opacity=".2"/>
+        <path d="M248 72 Q265 58 282 72 Q288 85 275 95 Q265 100 255 95 Q242 85 248 72Z" fill="#2E6B8A" opacity=".15"/>
+        <text x="253" y="90" font-size="12" fill="#2E6B8A">理</text>
+        <!-- "理" should win — arrow to right -->
+        <path d="M170 110 L200 110 L195 105 M200 110 L195 115" stroke="#2E6B8A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- X over heart, check over brain -->
+        <g stroke="#C0392B" stroke-width="2" opacity=".3"><line x1="55" y1="60" x2="95" y2="110"/><line x1="95" y1="60" x2="55" y2="110"/></g>
+        <path d="M250 110 L260 120 L285 95" stroke="#27ae60" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Rodan's sister below, being rejected -->
+        <text x="90" y="180" font-size="11" fill="#888">「家族だから…」→ <tspan fill="#C0392B" font-weight="700">最も危険</tspan></text>
+      </svg>
+    </div>
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- statistics visual: pie chart of failed loans -->
+        <circle cx="170" cy="100" r="60" fill="#27ae60" opacity=".1"/>
+        <!-- majority = failed -->
+        <path d="M170 40 A60 60 0 1 1 115 135Z" fill="#C0392B" opacity=".15"/>
+        <text x="120" y="110" font-size="10" fill="#C0392B" font-weight="700">返済されず</text>
+        <text x="180" y="85" font-size="10" fill="#27ae60" font-weight="700">返済</text>
+        <text x="100" y="190" font-size="11" fill="#888">家族・友人への貸付の結果</text>
+      </svg>
+      <div class="bub gb tbl" style="bottom:8px;left:8px;max-width:260px;">
+        <span class="nm" style="color:var(--gold-dark)">マトン</span>
+        家族や友人への貸付は<br><strong>最も危険</strong>だ。<br>断れないプレッシャーがあるが<br>貸した金で関係が壊れるケースの方が多い。
+      </div>
+    </div>
+  </div>
+  <div class="jp-strip"><div class="jp-tag">日本版</div><p>「友達に10万円貸したら連絡取れなくなった」は日本のSNSで毎日見る嘆き。<span class="hl">返ってこなくても構わない金額だけ「あげる」つもりで</span>。それ以上は貸すな。</p></div>
+
+  <!-- RULE 4 -->
+  <div class="law-banner"><div class="law-num-circle">4</div><div><h3>書面に残せ</h3><div class="law-sub">Put agreements in writing</div></div></div>
+  <div class="pr two">
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- oral promise dissolving -->
+        <circle cx="100" cy="80" r="20" fill="#D4A070"/>
+        <rect x="90" y="98" width="20" height="28" rx="4" fill="#8B6540"/>
+        <circle cx="200" cy="78" r="20" fill="#C89060"/>
+        <rect x="190" y="96" width="20" height="28" rx="4" fill="#4A3A28"/>
+        <!-- speech bubble between them = oral promise -->
+        <ellipse cx="150" cy="65" rx="35" ry="18" fill="#fff" stroke="#ccc" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="122" y="70" font-size="10" fill="#888">「返すよ」</text>
+        <!-- dissolving/fading -->
+        <rect x="115" y="50" width="70" height="35" fill="#fff" opacity=".5"/>
+        <!-- X over oral -->
+        <g stroke="#C0392B" stroke-width="2" opacity=".3"><line x1="120" y1="48" x2="180" y2="82"/><line x1="180" y1="48" x2="120" y2="82"/></g>
+        <!-- bottom: proper contract -->
+        <rect x="90" y="145" width="160" height="55" rx="4" fill="#D4C4A0" stroke="#B8A070" stroke-width="2"/>
+        <g stroke="#8A7055" stroke-width="1" opacity=".5"><line x1="100" y1="158" x2="240" y2="158"/><line x1="100" y1="168" x2="235" y2="168"/><line x1="100" y1="178" x2="238" y2="178"/><line x1="100" y1="188" x2="220" y2="188"/></g>
+        <!-- seal/stamp -->
+        <circle cx="225" cy="185" r="8" fill="#C0392B" opacity=".15" stroke="#C0392B" stroke-width="1"/>
+        <text x="220" y="188" font-size="7" fill="#C0392B">印</text>
+        <path d="M85 165 L95 175 L115 155" stroke="#27ae60" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="mp mid">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <!-- contract checklist -->
+        <rect x="60" y="20" width="220" height="180" rx="6" fill="#D4C4A0" stroke="#B8A070" stroke-width="2"/>
+        <text x="115" y="48" font-size="14" fill="#8B6540" font-weight="900">契約書</text>
+        <line x1="80" y1="58" x2="260" y2="58" stroke="#B8A070" stroke-width="1"/>
+        <!-- checklist items -->
+        <text x="90" y="80" font-size="11" fill="#555">☑ 貸付金額</text>
+        <text x="90" y="100" font-size="11" fill="#555">☑ 返済期限</text>
+        <text x="90" y="120" font-size="11" fill="#555">☑ 利息の有無</text>
+        <text x="90" y="140" font-size="11" fill="#555">☑ 担保の内容</text>
+        <text x="90" y="160" font-size="11" fill="#555">☑ 遅延時の対応</text>
+        <!-- signatures at bottom -->
+        <line x1="80" y1="175" x2="150" y2="175" stroke="#8A7055" stroke-width="1"/>
+        <line x1="170" y1="175" x2="260" y2="175" stroke="#8A7055" stroke-width="1"/>
+        <text x="95" y="190" font-size="8" fill="#888">貸主</text>
+        <text x="200" y="190" font-size="8" fill="#888">借主</text>
+      </svg>
+    </div>
+  </div>
+  <div class="jp-strip"><div class="jp-tag">日本版</div><p>口約束は法的に弱い。個人間でも<span class="hl">借用書（金銭消費貸借契約書）</span>を交わすこと。テンプレートは法務局や弁護士ドットコムで無料で入手できる。</p></div>
+
+  <!-- RULE 5 -->
+  <div class="law-banner"><div class="law-num-circle">5</div><div><h3>小さな後悔は大きな後悔に勝る</h3><div class="law-sub">Better a little caution than a great regret</div></div></div>
+  <div class="pr full">
+    <div class="mp mid" style="min-height:200px;">
+      <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="700" height="200" fill="#fff"/>
+        <!-- two paths diverging -->
+        <!-- LEFT path: cautious, small regret -->
+        <rect x="30" y="20" width="300" height="160" rx="8" fill="#27ae60" opacity=".04" stroke="#27ae60" stroke-width="1.5"/>
+        <text x="100" y="48" font-size="14" fill="#27ae60" font-weight="900">慎重な道</text>
+        <!-- person saying no, small sad face -->
+        <circle cx="120" cy="95" r="18" fill="#D4A070"/>
+        <rect x="110" y="111" width="20" height="26" rx="4" fill="#8B6540"/>
+        <circle cx="114" cy="93" r="2.5" fill="#1a1a1a"/><circle cx="128" cy="93" r="2.5" fill="#1a1a1a"/>
+        <path d="M116 104 Q120 101 126 104" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+        <!-- small regret cloud -->
+        <ellipse cx="200" cy="90" rx="40" ry="20" fill="#E8D8B8" opacity=".5"/>
+        <text x="170" y="95" font-size="10" fill="#888">ちょっと申し訳ない…</text>
+        <!-- but gold is safe -->
+        <ellipse cx="230" cy="140" rx="15" ry="10" fill="#C9A84C" opacity=".4"/>
+        <path d="M220 140 L228 148 L245 132" stroke="#27ae60" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+        <!-- RIGHT path: reckless, huge regret -->
+        <rect x="370" y="20" width="300" height="160" rx="8" fill="#C0392B" opacity=".04" stroke="#C0392B" stroke-width="1.5"/>
+        <text x="435" y="48" font-size="14" fill="#C0392B" font-weight="900">無謀な道</text>
+        <!-- person who lent money, devastated -->
+        <circle cx="480" cy="95" r="18" fill="#D4A070"/>
+        <rect x="470" y="111" width="20" height="26" rx="4" fill="#8B6540"/>
+        <path d="M472 93 L478 96" stroke="#1a1a1a" stroke-width="1.5"/><path d="M482 96 L488 93" stroke="#1a1a1a" stroke-width="1.5"/>
+        <path d="M475 105 Q480 102 485 105" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+        <!-- tears -->
+        <path d="M470 100 Q468 108 472 114" stroke="#7CB9D8" stroke-width="1.5" fill="none" opacity=".3"/>
+        <!-- huge regret cloud, empty wallet -->
+        <ellipse cx="570" cy="85" rx="55" ry="25" fill="#C0392B" opacity=".05"/>
+        <text x="530" y="82" font-size="10" fill="#C0392B">金も友情も失った…</text>
+        <text x="540" y="98" font-size="10" fill="#C0392B">取り返しがつかない…</text>
+        <!-- empty bag -->
+        <ellipse cx="580" cy="140" rx="15" ry="5" fill="#96752E" opacity=".2"/>
+        <g stroke="#C0392B" stroke-width="2" opacity=".3"><line x1="572" y1="132" x2="588" y2="148"/><line x1="588" y1="132" x2="572" y2="148"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="jp-strip"><div class="jp-tag">日本版</div><p>貸さなかった後悔より、<span class="hl">貸して失った後悔の方がはるかに大きい</span>。「少し慎重すぎる」くらいがちょうどいい。リボ払いも同じ──年利15%の「自分への高利貸し」は今すぐ止めよ。</p></div>
+
+</div>
+</section>
+
+  <div class="mw">
+    <div class="principle">
+      <h3>第六章の核心</h3>
+      <p>
+        お金を貸すことは<strong>「親切」ではなく「投資判断」</strong>だ。<br><br>
+        マトンが教えたのは──<br>
+        <strong>返済能力・担保・信用実績</strong>の三つを<br>
+        確認せずに貸す金は、失う覚悟をしろということ。<br><br>
+        <strong>「少しの慎重さは、大きな後悔に勝る」</strong><br>
+        ── これがバビロンの金貸しの知恵だ。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MODERN -->
+<section class="modern">
+  <div class="modern-head"><div class="modern-tag">🇯🇵 現代日本への問い</div><h2>「貸してくれ」と言われたら</h2><p>日本社会に根深い「断れない文化」が、あなたの資産を蝕む</p></div>
+
+  <div class="case"><div class="case-inner">
+    <div class="case-top"><div class="case-icon">🤝</div><div class="case-info"><h3>連帯保証人──日本独自の「地獄の制度」</h3><span class="case-label">最も危険な「貸付」</span></div></div>
+    <div class="case-body"><p>日本には「連帯保証人」という世界的にも珍しい制度がある。友人や親戚の借金の保証人になると、<span class="hl">相手が返せなくなった瞬間に全額があなたの借金になる</span>。</p><p>マトンの教え通り、保証人を頼まれたら三つを確認せよ──相手の返済能力、担保の有無、信用実績。しかし最も確実な答えは<span class="hl">「保証人にはならない」</span>こと。どんなに親しくても。民法改正で一部制限されたが、今でも保証人制度で人生が破綻する事例は後を絶たない。</p></div>
+    <div class="case-foot"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1l2 4 4.5.7-3.2 3.1.8 4.5L8 11.3 3.9 13.3l.8-4.5L1.5 5.7 6 5 8 1z" fill="#8B4513"/></svg><p>連帯保証人は「人生を賭けた貸付」。絶対に引き受けるな。</p></div>
+  </div></div>
+
+  <div class="case"><div class="case-inner">
+    <div class="case-top"><div class="case-icon">💳</div><div class="case-info"><h3>リボ払い ── 現代の「返せない借金」</h3><span class="case-label">見えない負債の罠</span></div></div>
+    <div class="case-body"><p>クレジットカードのリボ払いは、<span class="hl">年利15%前後</span>。10万円のリボ残高を月5,000円で返済すると、完済まで約2年かかり、利息だけで約16,000円を払う。50万円なら利息は約10万円以上に膨らむ。</p><p>マトンが見たら「担保なし・返済計画なしの貸付」と断言するだろう。リボ払いを使っている人は、まず<span class="hl">残高を確認し、一括返済できる分は即返済</span>。これ以上リボを使わない設定に変更すること。</p></div>
+    <div class="case-foot"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1l2 4 4.5.7-3.2 3.1.8 4.5L8 11.3 3.9 13.3l.8-4.5L1.5 5.7 6 5 8 1z" fill="#8B4513"/></svg><p>リボ払いは「自分への高利貸し」。今すぐ止めよ。</p></div>
+  </div></div>
+
+  <div class="case"><div class="case-inner">
+    <div class="case-top"><div class="case-icon">👨‍👩‍👦</div><div class="case-info"><h3>親・友人からの「ちょっと貸して」</h3><span class="case-label">ロダンの悩みは今も同じ</span></div></div>
+    <div class="case-body"><p>「友達に10万円貸したら、連絡が取れなくなった」──日本のSNSで毎日のように目にする嘆きだ。<span class="hl">個人間の貸し借りは、返ってこない前提で判断</span>すべき。</p><p>ロダンのように断る勇気を持とう。もし本当に助けたいなら、<span class="hl">「返ってこなくても構わない金額」だけを「あげる」つもりで渡す</span>。それ以上は貸すな。関係を守りたいなら、なおさら貸すな。</p></div>
+    <div class="case-foot"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1l2 4 4.5.7-3.2 3.1.8 4.5L8 11.3 3.9 13.3l.8-4.5L1.5 5.7 6 5 8 1z" fill="#8B4513"/></svg><p>「貸す」のではなく「あげられる額」だけ出せ。それ以上は断れ。</p></div>
+  </div></div>
+</section>
+
+<!-- ACTIONS -->
+<section class="actions">
+  <h2>📋 今日のアクションリスト</h2>
+  <div class="act-list">
+    <div class="act-item"><div class="act-num">1</div><div><h4>保証人になっていないか確認</h4><p>過去に保証人を引き受けた記憶があれば、契約内容を今すぐ確認する。</p></div></div>
+    <div class="act-item"><div class="act-num">2</div><div><h4>リボ払い残高を確認する</h4><p>カード会社のアプリでリボ残高を確認。残高があれば一括返済計画を立てる。</p></div></div>
+    <div class="act-item"><div class="act-num">3</div><div><h4>「断るテンプレ」を用意する</h4><p>お金を貸してと言われた時の断り文句を事前に用意。「お金は貸さない主義なんだ」で十分。</p></div></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+  <button class="next-btn" onclick="window.location.href='babylon_ch5.html'" style="background:rgba(201,168,76,.7);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" style="transform:scaleX(-1)"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>前の章へ</button>
+  <button class="next-btn" onclick="window.location.href='babylon_ch7.html'">次の章へ：黄金の借金<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+  <div class="foot-note">George S. Clason 原作 · 現代日本解説版</div>
+</footer>
+
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('done'),1000);});
+const pc=document.getElementById('particles');for(let i=0;i<40;i++){const p=document.createElement('div');p.className='particle';const s=1+Math.random()*2;Object.assign(p.style,{left:Math.random()*100+'%',top:Math.random()*80+'%',width:s+'px',height:s+'px','--d':(3+Math.random()*4)+'s','--delay':Math.random()*4+'s','--o':(.05+Math.random()*.15).toString(),opacity:'var(--o)'});pc.appendChild(p);}
+const prog=document.getElementById('prog');window.addEventListener('scroll',()=>{prog.style.width=Math.min(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100,100)+'%';});
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.pr,.ns,.principle,.modern-head,.case,.act-item,.mathon-rule,.jp-strip,.law-banner').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
